@@ -34,4 +34,6 @@ void R_init_TSP(DllInfo *dll) {
   R_RegisterCCallable("TSP", "R_insertion_cost",     (DL_FUNC) insertion_cost);
   R_RegisterCCallable("TSP", "R_tour_length_dist",   (DL_FUNC) tour_length_dist);
   R_RegisterCCallable("TSP", "R_tour_length_matrix", (DL_FUNC) tour_length_matrix);
+  
+  R_forceSymbols(dll, TRUE);
 }

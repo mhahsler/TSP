@@ -19,3 +19,4 @@ vignettes_real
 ^docs$
 ^pkgdown$
 ^\.github$
+^\.claude$
