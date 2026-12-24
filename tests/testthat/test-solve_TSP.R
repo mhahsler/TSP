@@ -186,3 +186,23 @@ test_that("solvers handle negative and infinite distances", {
     expect_setequal(as.integer(tour), seq_len(n_of_cities(tsp)))
   }
 })
+
+test_that("opt = 'none' performs no refinement", {
+  set.seed(1)
+  tsp <- TSP(dist(matrix(runif(60), ncol = 2)))
+
+  set.seed(2)
+  none <- solve_TSP(tsp, method = "nn", opt = "none")
+  set.seed(2)
+  unrefined <- solve_TSP(tsp, method = "nn", opt = NULL)
+  expect_identical(as.integer(none), as.integer(unrefined))
+  expect_identical(attr(none, "method"), "nn")
+
+  ## also turns off the default 2-opt
+  default_none <- solve_TSP(tsp, opt = "none")
+  expect_identical(attr(default_none, "method"), "arbitrary_insertion")
+  expect_identical(attr(solve_TSP(tsp), "method"),
+    "arbitrary_insertion+two_opt")
+
+  expect_error(solve_TSP(tsp, opt = "bogus"), "opt must be one of")
+})

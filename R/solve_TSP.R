@@ -22,6 +22,9 @@
 #'
 #' # TSP Methods
 #'
+#' A detailed description of the methods and parameters can be found in the
+#' [TSP solution methods vignette.](https://michael.hahsler.net/TSP/articles/solution_methods.html)
+#'
 #' TSP supports tour construction methods, tour improvement heuristics and 
 #' an interface to Concorde (a state-of-the-art external solver).
 #' Tour construction methods create a tour from scratch, typically using a 
@@ -38,9 +41,9 @@
 #' * "opt": a character string selecting a local-search refinement that is
 #'   performed on the constructed tour. This is just for convenience so a
 #'   constructive heuristic can be followed by refinement in a single call.
-#'   Available values are `"two"` (2-opt), `"or"` (Or-opt), `"three"` (3-opt),
+#'   Available values are `"none"` (no optimization is performed), `"two"` (2-opt), `"or"` (Or-opt), `"three"` (3-opt),
 #'   and `"two+or"` (2-opt and Or-opt alternately until neither improves the
-#'   tour). The default is no refinement. See the methods
+#'   tour). The default is 2-opt. See the methods
 #'   `"two_opt"`, `"or_opt"` and `"three_opt"` below. 
 #' * "two_opt": __deprecated__. Use `opt = "two"` instead.
 #' * "verbose": a logical. Most implementations provide verbose output to monitor progress.
@@ -526,6 +529,10 @@ solve_TSP.ETSP <- function(x,
     control$opt <- control$opt %||% "two"
   } else
     method <- match.arg(tolower(method), methods)
+
+  ## opt = "none" means no refinement
+  if (identical(control$opt, "none"))
+    control$opt <- NULL
 
   ## no rep or opt for these!
   if (method == "concorde" || method == "linkern") {

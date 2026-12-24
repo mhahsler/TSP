@@ -35,6 +35,9 @@ An object of class \link{TOUR}.
 Common interface to all TSP solvers in this package.
 }
 \section{TSP Methods}{
+A detailed description of the methods and parameters can be found in the
+\href{https://michael.hahsler.net/TSP/articles/solution_methods.html}{TSP solution methods vignette.}
+
 TSP supports tour construction methods, tour improvement heuristics and
 an interface to Concorde (a state-of-the-art external solver).
 Tour construction methods create a tour from scratch, typically using a
@@ -51,9 +54,9 @@ The best result is returned. The replications can be performed in parallel
 \item "opt": a character string selecting a local-search refinement that is
 performed on the constructed tour. This is just for convenience so a
 constructive heuristic can be followed by refinement in a single call.
-Available values are \code{"two"} (2-opt), \code{"or"} (Or-opt), \code{"three"} (3-opt),
+Available values are \code{"none"} (no optimization is performed), \code{"two"} (2-opt), \code{"or"} (Or-opt), \code{"three"} (3-opt),
 and \code{"two+or"} (2-opt and Or-opt alternately until neither improves the
-tour). The default is no refinement. See the methods
+tour). The default is 2-opt. See the methods
 \code{"two_opt"}, \code{"or_opt"} and \code{"three_opt"} below.
 \item "two_opt": \strong{deprecated}. Use \code{opt = "two"} instead.
 \item "verbose": a logical. Most implementations provide verbose output to monitor progress.

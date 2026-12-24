@@ -67,7 +67,7 @@
 }
 
 ## values of the control parameter opt (tour refinement after construction)
-.opt_values <- c("two", "or", "three", "two+or")
+.opt_values <- c("none", "two", "or", "three", "two+or")
 
 .validate_opt <- function(opt) {
   if (is.null(opt))
