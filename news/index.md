@@ -1,6 +1,15 @@
 # Changelog
 
+## TSP 1.3.1 (unreleased)
+
+### Changes
+
+- `opt = "none"` performs no refinement (useful to turn off the default
+  2-opt). Before `opt` quietly accepted NULL.
+
 ## TSP 1.3.0 (2026/11/13)
+
+CRAN release: 2026-11-13
 
 ### New Features
 
@@ -14,8 +23,7 @@
 - Added the control parameter `opt` to
   [`solve_TSP()`](https://michael.hahsler.net/TSP/reference/solve_TSP.md)
   to refine a constructed tour with `"two"` (2-opt), `"or"` (Or-opt),
-  `"three"` (3-opt), or `"two+or"` (2-opt and Or-opt alternately). The
-  default method still uses 2-opt.
+  `"three"` (3-opt), or `"two+or"` (2-opt and Or-opt alternately).
 
 ### Deprecated
 

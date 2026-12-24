@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">TSP</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,7 +41,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>TSP solver interface</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mhahsler/TSP/blob/tsp_1.3.0/R/solve_TSP.R" class="external-link"><code>R/solve_TSP.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mhahsler/TSP/blob/master/R/solve_TSP.R" class="external-link"><code>R/solve_TSP.R</code></a></small>
       <div class="d-none name"><code>solve_TSP.Rd</code></div>
     </div>
 
@@ -95,7 +95,9 @@ construction followed by the "two_opt" improvement heuristic).</p></dd>
     </div>
     <div class="section level2">
     <h2 id="tsp-methods">TSP Methods<a class="anchor" aria-label="anchor" href="#tsp-methods"></a></h2>
-    <p>TSP supports tour construction methods, tour improvement heuristics and
+    <p>A detailed description of the methods and parameters can be found in the
+<a href="https://michael.hahsler.net/TSP/articles/solution_methods.html">TSP solution methods vignette.</a></p>
+<p>TSP supports tour construction methods, tour improvement heuristics and
 an interface to Concorde (a state-of-the-art external solver).
 Tour construction methods create a tour from scratch, typically using a
 construction heuristic. Tour improvement heuristics take an existing tour and
@@ -108,9 +110,9 @@ The best result is returned. The replications can be performed in parallel
 <li><p>"opt": a character string selecting a local-search refinement that is
 performed on the constructed tour. This is just for convenience so a
 constructive heuristic can be followed by refinement in a single call.
-Available values are <code>"two"</code> (2-opt), <code>"or"</code> (Or-opt), <code>"three"</code> (3-opt),
+Available values are <code>"none"</code> (no optimization is performed), <code>"two"</code> (2-opt), <code>"or"</code> (Or-opt), <code>"three"</code> (3-opt),
 and <code>"two+or"</code> (2-opt and Or-opt alternately until neither improves the
-tour). The default is no refinement. See the methods
+tour). The default is 2-opt. See the methods
 <code>"two_opt"</code>, <code>"or_opt"</code> and <code>"three_opt"</code> below.</p></li>
 <li><p>"two_opt": <strong>deprecated</strong>. Use <code>opt = "two"</code> instead.</p></li>
 <li><p>"verbose": a logical. Most implementations provide verbose output to monitor progress.

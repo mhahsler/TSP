@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">TSP</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -73,7 +73,7 @@
 and Kurt Hornik</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/mhahsler/TSP/blob/tsp_1.3.0/vignettes/solution_methods.Rmd" class="external-link"><code>vignettes/solution_methods.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mhahsler/TSP/blob/master/vignettes/solution_methods.Rmd" class="external-link"><code>vignettes/solution_methods.Rmd</code></a></small>
       <div class="d-none name"><code>solution_methods.Rmd</code></div>
     </div>
 
@@ -257,9 +257,10 @@ See <code><a href="../reference/solve_TSP.html">?solve_TSP</a></code> for the co
 is returned.</li>
 <li>
 <code>opt</code>: refine the constructed tour by local search:
-<code>"two"</code> (2-opt), <code>"or"</code> (Or-opt),
-<code>"three"</code> (3-opt), or <code>"two+or"</code> (2-opt and Or-opt
-alternately). The older <code>two_opt = TRUE</code> is deprecated; use
+<code>"none"</code> (no optimization is performed), <code>"two"</code>
+(2-opt), <code>"or"</code> (Or-opt), <code>"three"</code> (3-opt), or
+<code>"two+or"</code> (2-opt and Or-opt alternately). The older
+<code>two_opt = TRUE</code> is deprecated; use
 <code>opt = "two"</code>.</li>
 <li>
 <code>start</code>: the first city for nearest neighbor and
@@ -328,8 +329,9 @@ starting tour is specified then typically a random tour is used as the
 starting point.</p>
 <p>2-opt is very effective. Many methods have for convenience the
 control parameter <code>opt</code> which automatically applies a
-refinement to the constructed tour. It can be <code>"two"</code>
-(2-opt), <code>"or"</code> (Or-opt), <code>"three"</code> (3-opt), or
+refinement to the constructed tour. It can be <code>"none"</code> (no
+optimization is performed), <code>"two"</code> (2-opt),
+<code>"or"</code> (Or-opt), <code>"three"</code> (3-opt), or
 <code>"two+or"</code> (2-opt and Or-opt alternately until neither
 improves the tour). For example,
 <code>solve_TSP(x, method = "nn", opt = "two+or")</code>. Without a

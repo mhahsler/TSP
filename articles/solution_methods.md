@@ -44,10 +44,10 @@ for the complete list of parameters.
 Most heuristics accept the following common control parameters:
 
 - `rep`: the number of random restarts. The best tour found is returned.
-- `opt`: refine the constructed tour by local search: `"two"` (2-opt),
-  `"or"` (Or-opt), `"three"` (3-opt), or `"two+or"` (2-opt and Or-opt
-  alternately). The older `two_opt = TRUE` is deprecated; use
-  `opt = "two"`.
+- `opt`: refine the constructed tour by local search: `"none"` (no
+  optimization is performed), `"two"` (2-opt), `"or"` (Or-opt),
+  `"three"` (3-opt), or `"two+or"` (2-opt and Or-opt alternately). The
+  older `two_opt = TRUE` is deprecated; use `opt = "two"`.
 - `start`: the first city for nearest neighbor and insertion algorithms.
 - `verbose`: show progress and the parameters that are used.
 
@@ -107,10 +107,11 @@ point.
 
 2-opt is very effective. Many methods have for convenience the control
 parameter `opt` which automatically applies a refinement to the
-constructed tour. It can be `"two"` (2-opt), `"or"` (Or-opt), `"three"`
-(3-opt), or `"two+or"` (2-opt and Or-opt alternately until neither
-improves the tour). For example,
-`solve_TSP(x, method = "nn", opt = "two+or")`. Without a method,
+constructed tour. It can be `"none"` (no optimization is performed),
+`"two"` (2-opt), `"or"` (Or-opt), `"three"` (3-opt), or `"two+or"`
+(2-opt and Or-opt alternately until neither improves the tour). For
+example, `solve_TSP(x, method = "nn", opt = "two+or")`. Without a
+method,
 [`solve_TSP()`](https://michael.hahsler.net/TSP/reference/solve_TSP.md)
 uses arbitrary insertion with `opt = "two"`. The older control parameter
 `two_opt = TRUE` is deprecated.
