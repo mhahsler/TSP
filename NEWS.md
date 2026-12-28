@@ -1,11 +1,11 @@
-# TSP 1.3.1 (unreleased)
+# TSP 1.3.1 (2026-12-26)
 
 ## Changes
 * `opt = "none"` performs no refinement
   (useful to turn off the default 2-opt). Before `opt` quietly accepted NULL.
 
 
-# TSP 1.3.0 (2026/11/13)
+# TSP 1.3.0 (2026-11-13)
 
 ## New Features
 * Added the improvement methods "or_opt" (Or-opt segment insertion with
