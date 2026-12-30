@@ -11,18 +11,18 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/mhahsler/TSP/blob/TSP_1.3.1/inst/CITATION)
+[`inst/CITATION`](https://github.com/mhahsler/TSP/blob/master/inst/CITATION)
 
 Hahsler M, Hornik K (2026). *TSP: Infrastructure for the Traveling
 Salesperson Problem*. R package version 1.3.1,
-<https://github.com/mhahsler/TSP>.
+<http://michael.hahsler.net/TSP/>.
 
     @Manual{,
       title = {TSP: Infrastructure for the Traveling Salesperson Problem},
       author = {Michael Hahsler and Kurt Hornik},
       year = {2026},
       note = {R package version 1.3.1},
-      url = {https://github.com/mhahsler/TSP},
+      url = {http://michael.hahsler.net/TSP/},
     }
 
 Hahsler M, Hornik K (2007). “TSP – Infrastructure for the traveling
