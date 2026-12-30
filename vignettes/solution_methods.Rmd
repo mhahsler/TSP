@@ -248,10 +248,12 @@ that draws random numbers does.
 Repetitions (including `"repetitive_nn"`) are run using the **foreach**
 package and can be executed in parallel by registering a backend before calling
 `solve_TSP()`.
+You can increase the number of cores depending on your system.
+
 
 ```{r parallel}
 library(doParallel)
-registerDoParallel()
+registerDoParallel(cores = 2)
 solve_TSP(USCA50, rep = 100)
 ```
 
