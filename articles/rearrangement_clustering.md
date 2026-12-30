@@ -56,7 +56,8 @@ finds the optimal tour. For heuristics, which are not optimal, a larger
 
 We solve the problem with the default heuristic. Since the heuristic is
 not optimal, it is not guaranteed that the dummy cities represent the
-best cluster boundaries.
+best cluster boundaries. Repetitions can be executed in parallel. You
+can increase the number of cores depending on your system.
 
 ``` r
 
@@ -64,7 +65,7 @@ library(doParallel)
 #> Loading required package: foreach
 #> Loading required package: iterators
 #> Loading required package: parallel
-registerDoParallel()
+registerDoParallel(cores = 2)
 set.seed(100)
 
 tour <- solve_TSP(tsp_dummy, opt = "three", rep = 10)
@@ -148,7 +149,7 @@ components and draw the paths that form the clusters.
 pc <- prcomp(x)$x[, 1:2]
 true_class <- as.integer(iris$Species)
 
-plot(pc, pch = true_class, col = cl, xlab = "PC1", ylab = "PC2")
+plot(pc, pch = true_class, col = cl, xlab = "PC1", ylab = "PC2", asp = 1)
 for (p in clusters) lines(pc[p, ], col = "gray")
 legend("topright", legend = levels(iris$Species), pch = 1:3)
 ```

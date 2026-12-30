@@ -124,7 +124,9 @@ The most useful help pages are:
 - [`?insert_dummy`](https://michael.hahsler.net/TSP/reference/insert_dummy.md)
   and
   [`?cut_tour`](https://michael.hahsler.net/TSP/reference/cut_tour.md)
-  for turning a cycle into one or more paths. \## References
+  for turning a cycle into one or more paths.
+
+## References
 
 Hahsler, Michael, and Kurt Hornik. 2007. “TSP – Infrastructure for the
 Traveling Salesperson Problem.” *Journal of Statistical Software* 23

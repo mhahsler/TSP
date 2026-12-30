@@ -258,6 +258,7 @@ Repetitions (including `"repetitive_nn"`) are run using the **foreach**
 package and can be executed in parallel by registering a backend before
 calling
 [`solve_TSP()`](https://michael.hahsler.net/TSP/reference/solve_TSP.md).
+You can increase the number of cores depending on your system.
 
 ``` r
 
@@ -265,7 +266,7 @@ library(doParallel)
 #> Loading required package: foreach
 #> Loading required package: iterators
 #> Loading required package: parallel
-registerDoParallel()
+registerDoParallel(cores = 2)
 solve_TSP(USCA50, rep = 100)
 #> object of class 'TOUR' 
 #> result of method 'arbitrary_insertion+two_opt_rep_100' for 50 cities
