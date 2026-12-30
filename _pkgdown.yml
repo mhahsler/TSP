@@ -3,6 +3,14 @@ template:
   bootstrap: 5
   math-rendering: mathjax
 
+articles:
+- title: Introduction
+  desc: >
+    [Package introduction vignette (PDF)](https://cran.r-project.org/web/packages/TSP/vignettes/TSP_vignette.pdf)
+  contents: [TSP]
+- title: Articles
+  contents: [solution_methods, concorde, rearrangement_clustering]
+
 reference:
 - title: Defining Traveling Salesperson Problems
   desc: Create symmetric, asymmetric, and Euclidean traveling salesperson problems.
